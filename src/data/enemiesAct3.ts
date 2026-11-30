@@ -16,12 +16,12 @@ export const OT_ENEMIES: readonly EnemyDef[] = [
     description: 'Only does routine rounds while Alert is Quiet. Above that, it hits hard.',
     moves: [
       { id: 'routine-rounds', name: 'Routine Rounds', effects: [{ kind: 'block', amount: 8 }], weight: 2, whenAlert: { atMost: 'quiet' } },
-      { id: 'manual-override', name: 'Manual Override', effects: [{ kind: 'attack', damage: 16 }], weight: 2, maxInARow: 2 },
+      { id: 'manual-override', name: 'Manual Override', effects: [{ kind: 'attack', damage: 21 }], weight: 2, maxInARow: 2 },
       {
         id: 'emergency-stop',
         name: 'Emergency Stop',
         effects: [
-          { kind: 'attack', damage: 9 },
+          { kind: 'attack', damage: 12 },
           { kind: 'raiseAlert', amount: 2 },
         ],
         weight: 2,
@@ -51,7 +51,7 @@ export const OT_ENEMIES: readonly EnemyDef[] = [
         id: 'trend-analysis',
         name: 'Trend Analysis',
         effects: [
-          { kind: 'attack', damage: 10 },
+          { kind: 'attack', damage: 13 },
           { kind: 'raiseAlert', amount: 1 },
         ],
         weight: 2,
@@ -91,22 +91,22 @@ export const OT_ENEMIES: readonly EnemyDef[] = [
         id: 'ramp-up',
         name: 'Ramp Up',
         effects: [
-          { kind: 'attack', damage: 7 },
+          { kind: 'attack', damage: 9 },
           { kind: 'buffSelf', status: 'hardened', stacks: 1 },
         ],
         weight: 2,
       },
-      { id: 'setpoint', name: 'Setpoint Change', effects: [{ kind: 'attack', damage: 14 }], weight: 2, maxInARow: 1 },
+      { id: 'setpoint', name: 'Setpoint Change', effects: [{ kind: 'attack', damage: 18 }], weight: 2, maxInARow: 1 },
     ],
   },
   {
     id: 'engineering-workstation',
     name: 'Engineering Workstation',
     tier: 'elite',
-    maxIntegrity: 138,
+    maxIntegrity: 173,
     description: 'Hardened Target. Checks firmware (destroys an Implant) and raises the alarm.',
     moves: [
-      { id: 'push-logic', name: 'Push Logic', effects: [{ kind: 'attack', damage: 12, hits: 2 }], weight: 2, maxInARow: 1 },
+      { id: 'push-logic', name: 'Push Logic', effects: [{ kind: 'attack', damage: 17, hits: 2 }], weight: 2, maxInARow: 1 },
       {
         id: 'lock-project',
         name: 'Lock Project',
@@ -118,7 +118,7 @@ export const OT_ENEMIES: readonly EnemyDef[] = [
         id: 'firmware-check',
         name: 'Firmware Check',
         effects: [
-          { kind: 'attack', damage: 12 },
+          { kind: 'attack', damage: 17 },
           { kind: 'removeImplants', count: 1 },
         ],
         weight: 1,
@@ -128,7 +128,7 @@ export const OT_ENEMIES: readonly EnemyDef[] = [
         id: 'raise-alarm',
         name: 'Raise Alarm',
         effects: [
-          { kind: 'attack', damage: 9 },
+          { kind: 'attack', damage: 13 },
           { kind: 'raiseAlert', amount: 3 },
         ],
         weight: 1,
@@ -211,14 +211,14 @@ export const CLOUD_ENEMIES: readonly EnemyDef[] = [
         id: 'mfa-challenge',
         name: 'MFA Challenge',
         effects: [
-          { kind: 'attack', damage: 9 },
+          { kind: 'attack', damage: 12 },
           { kind: 'debuffPlayer', status: 'throttled', stacks: 1 },
         ],
         weight: 3,
         maxInARow: 1,
         whenAlert: { atLeast: 'detected' },
       },
-      { id: 'evaluate-sign-in', name: 'Evaluate Sign-in', effects: [{ kind: 'attack', damage: 13 }], weight: 2 },
+      { id: 'evaluate-sign-in', name: 'Evaluate Sign-in', effects: [{ kind: 'attack', damage: 17 }], weight: 2 },
       { id: 'block-sign-in', name: 'Block Sign-in', effects: [{ kind: 'block', amount: 14 }], weight: 1, maxInARow: 1 },
     ],
   },
@@ -233,7 +233,7 @@ export const CLOUD_ENEMIES: readonly EnemyDef[] = [
         id: 'record-call',
         name: 'Record API Call',
         effects: [
-          { kind: 'attack', damage: 7 },
+          { kind: 'attack', damage: 9 },
           { kind: 'raiseAlert', amount: 2 },
         ],
         weight: 2,
@@ -248,7 +248,7 @@ export const CLOUD_ENEMIES: readonly EnemyDef[] = [
         weight: 1,
         maxInARow: 1,
       },
-      { id: 'investigate', name: 'Investigate', effects: [{ kind: 'attack', damage: 12 }], weight: 2 },
+      { id: 'investigate', name: 'Investigate', effects: [{ kind: 'attack', damage: 16 }], weight: 2 },
     ],
   },
   {
@@ -262,7 +262,7 @@ export const CLOUD_ENEMIES: readonly EnemyDef[] = [
         id: 'runtime-scan',
         name: 'Runtime Scan',
         effects: [
-          { kind: 'attack', damage: 9 },
+          { kind: 'attack', damage: 12 },
           { kind: 'removeImplants', count: 1 },
         ],
         weight: 1,
@@ -275,7 +275,7 @@ export const CLOUD_ENEMIES: readonly EnemyDef[] = [
         weight: 1,
         maxInARow: 1,
       },
-      { id: 'terminate', name: 'Terminate Container', effects: [{ kind: 'attack', damage: 16 }], weight: 2, maxInARow: 2 },
+      { id: 'terminate', name: 'Terminate Container', effects: [{ kind: 'attack', damage: 21 }], weight: 2, maxInARow: 2 },
     ],
   },
   {
@@ -295,21 +295,21 @@ export const CLOUD_ENEMIES: readonly EnemyDef[] = [
         weight: 2,
         maxInARow: 1,
       },
-      { id: 'load-spike', name: 'Load Spike', effects: [{ kind: 'attack', damage: 10 }], weight: 2 },
+      { id: 'load-spike', name: 'Load Spike', effects: [{ kind: 'attack', damage: 13 }], weight: 2 },
     ],
   },
   {
     id: 'posture-scanner',
     name: 'Posture Scanner',
     tier: 'elite',
-    maxIntegrity: 132,
+    maxIntegrity: 165,
     description: 'Hardened Target. Finds your misconfigurations: leaves you Exposed (you take 50% more damage).',
     moves: [
       {
         id: 'misconfig-alert',
         name: 'Misconfiguration Alert',
         effects: [
-          { kind: 'attack', damage: 9 },
+          { kind: 'attack', damage: 13 },
           { kind: 'debuffPlayer', status: 'exposed', stacks: 2 },
         ],
         weight: 1,
@@ -322,7 +322,7 @@ export const CLOUD_ENEMIES: readonly EnemyDef[] = [
         weight: 1,
         maxInARow: 1,
       },
-      { id: 'compliance-sweep', name: 'Compliance Sweep', effects: [{ kind: 'attack', damage: 8, hits: 2 }], weight: 2 },
+      { id: 'compliance-sweep', name: 'Compliance Sweep', effects: [{ kind: 'attack', damage: 11, hits: 2 }], weight: 2 },
       { id: 'benchmark', name: 'Benchmark', effects: [{ kind: 'buffSelf', status: 'hardened', stacks: 2 }], weight: 1, maxInARow: 1 },
     ],
   },

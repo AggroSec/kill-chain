@@ -304,3 +304,8 @@ button.link-like {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* "· ⚡ at 2": the next Chain that gives a Cycle. */
+.chain-next {
+  color: var(--muted);
+}

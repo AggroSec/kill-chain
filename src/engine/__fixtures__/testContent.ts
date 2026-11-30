@@ -149,7 +149,7 @@ export function stateWithHand(hand: string[], overrides: Partial<CombatSetup> = 
     turn: 1,
     outcome: 'ongoing',
     alert: 0,
-    chain: { count: 0, lastTacticIndex: null },
+    chain: { count: 0, lastTacticIndex: null, peak: 0 },
     player: {
       opsec: base.opsec,
       maxOpsec: base.maxOpsec,

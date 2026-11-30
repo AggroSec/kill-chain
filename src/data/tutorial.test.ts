@@ -32,6 +32,7 @@ describe('guided first fight', () => {
     state = playCard(state, 'masquerade');
     expect(state.chain.count).toBe(2);
     expect(state.player.block).toBe(9); // 5 + 2 per Chain stack, as the tip promises
+    expect(state.player.cycles).toBe(1); // 3 cards played, +1 Cycle at Chain 2, as the tip says
     expect(tip()).toBe('end-turn');
     state = combatReducer(state, { type: 'END_TURN' }, CONTENT);
     expect(tip()).toBe('finish');

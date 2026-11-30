@@ -16,6 +16,8 @@ export const TERMS = {
   block: 'Block',
   alert: 'Alert',
   chain: 'Chain',
+  /** "Chain 1 · ⚡ at 2": the next Chain that gives a Cycle. */
+  at: 'at',
   drawPile: 'Draw',
   discardPile: 'Discard',
   spentPile: 'Spent',
@@ -112,6 +114,7 @@ export const TERMS = {
   finalTarget: 'Final Target',
   finalTargetDrawn: 'Your Final Target',
   boss: 'Boss',
+  bossNextWarning: 'The boss is next and your OpSec is under half. Consider Lay Low.',
   recovered: 'Recovered',
   actStartHint: 'New network, new map. Your Arsenal, Tools and Crypto carry over.',
   passive: 'Passive',

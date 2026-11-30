@@ -10,7 +10,7 @@
  * Only renders engine state and sends actions; every rule lives in src/engine.
  */
 import { useState } from 'react';
-import { ALERT_MAX, cardNeedsTarget, getAlertLevel, getCardDef, incomingDamage, isEnemyAlive, livingEnemyIndexes, whyCantPlay } from '../../engine';
+import { ALERT_MAX, cardNeedsTarget, getAlertLevel, getCardDef, incomingDamage, isEnemyAlive, livingEnemyIndexes, nextChainCycleAt, whyCantPlay } from '../../engine';
 import type { CombatAction, CombatState, ContentRegistry } from '../../engine';
 import { ALERT_LEVEL_NAMES, TERMS } from '../../data/terms';
 import { StatusChips } from '../StatusChips';
@@ -175,6 +175,7 @@ export function CombatView({ state, seed, content, onAction, onMenu, onNewFight,
         </span>
         <span className="chain-count">
           {TERMS.chain} {state.chain.count}
+          <span className="chain-next"> · ⚡ {TERMS.at} {nextChainCycleAt(state.chain)}</span>
         </span>
       </section>
       <StatusChips statuses={player.statuses} content={content} />

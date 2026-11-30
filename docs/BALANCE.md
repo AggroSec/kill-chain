@@ -486,3 +486,69 @@ Findings along the way:
 - **The chain bot plays the Insider badly** (25% unlocked, 11% fresh vs 42% / 32% greedy). Its lookahead doesn't know about Trusted Access's Chain start, so it misjudges which cards build Chain. Real players should land near the greedy number. Worth watching in playtests.
 - **Act 3 is easier than Acts 1–2** for runs that reach it (74–96%). The difficulty sits in the Act 1 and Act 2 bosses. Making Act 3 harder pushes the Exploit Dev down first.
 - **Exfiltration Over Web Service** (SE 0-day) is at 66% pick-to-win with a fresh profile, just over the line. Left alone, since it's one point over and a rare drop.
+
+## Balance pass after M5 (#29): Chain Cycles, swarms, harder fights
+
+**Goal (AggroSec):** the greedy bot wins **20–25%** of full runs, down from about 40%. Normal fights and Hardened Targets should be a real threat, not just the bosses.
+
+### Changes
+
+**Chain Cycles.** Reaching Chain 2, 4, 6… in a turn gives +1 Cycle. A Chain that breaks and is rebuilt only pays again once it passes that turn's highest Chain. Chain still gives +2 damage and +2 Block per stack.
+
+**Swarm fights.** A new weak, hard-hitting enemy per act, in trio encounters (three of them, or two plus a bruiser):
+
+| Act / Final Target | Enemy | Trio encounters |
+| --- | --- | --- |
+| Act 1 | IDS Sensor | 3× IDS Sensor; IDS Sensor + SOC Analyst + IDS Sensor |
+| Act 2 | EDR Agent | 3× EDR Agent; EDR Agent + SIEM + EDR Agent |
+| Act 3, OT Facility | PLC | 3× PLC; PLC + HMI Operator + PLC |
+| Act 3, Cloud Tenant | Serverless Function | 3× Serverless Function; Serverless Function + Cloud Audit Log + Serverless Function |
+
+**Enemy damage.** Normal enemies' attack damage went up, rounded to the nearest point. Bosses are unchanged.
+
+| | Act 1 | Act 2 | Act 3 |
+| --- | --- | --- | --- |
+| Normal enemies | ×1.15 | ×1.2 | ×1.3 |
+
+**Hardened Targets.** +25% Integrity, and their attacks get a further ×1.1 on top of their act's increase.
+
+### Steps (greedy bot, everything unlocked; SE / ED / Insider)
+
+| Step | Win rate |
+| --- | --- |
+| Before (end of M5) | 40 / 41 / 42% |
+| + Chain Cycles | 49 / 50 / 56% |
+| + swarm encounters | 50 / 48 / 55% |
+
+Swarms alone moved almost nothing: deaths were still nearly all at bosses. So the next step was enemy damage, as AggroSec had planned if swarms weren't enough.
+
+Damage variants tested (600–1,000 runs each):
+
+| Act 1 | Act 2 | Act 3 | Hardened Target Integrity | Hardened Target extra damage | SE / ED / Insider |
+| --- | --- | --- | --- | --- | --- |
+| ×1.2 | ×1.2 | ×1.2 | ×1.2 | — | 28 / 25 / 35% |
+| ×1.35 | ×1.35 | ×1.35 | ×1.2 | — | 16 / 9 / 20% |
+| ×1.15 | ×1.25 | ×1.3 | ×1.2 | — | 33 / 24 / 35% |
+| **×1.15** | **×1.2** | **×1.3** | **×1.25** | **×1.1** | **24 / 18 / 28%** (picked) |
+| ×1.1 | ×1.2 | ×1.3 | ×1.25 | ×1.1 | 28 / 19 / 28% |
+
+Win rate is very sensitive to enemy damage: ×1.5 everywhere drops it to 1–9%.
+
+### Result (1,000 runs per class per bot)
+
+| Class | Everything unlocked (greedy / chain) | Fresh profile (greedy / chain) |
+| --- | --- | --- |
+| Social Engineer | 24 / 24% | 25 / 30% |
+| Exploit Dev | 18 / 14% | 14 / 15% |
+| Insider | 28 / 17% | 13 / 5% |
+
+- **Greedy bot average, everything unlocked: 23%**, within the 20–25% target.
+- No suspected infinites. Turn caps: 0–5 per 1,000 runs.
+- **Deaths are spread out now.** Hardened Targets cause 7–16% of run losses (Patch Cycle 4–10%, Tier 0 Admin 3–7%); before, it was about 1%. Bosses still cause the most.
+- **Act 3 is no longer a victory lap.** Once Act 3 is reached, the win rate went from 77–97% to 48–80%.
+
+### Known gaps
+
+- **The Exploit Dev is the weakest class** (18% greedy). Patch Cycle alone ends 10% of its runs, because it destroys the Implants the Exploit Dev leans on. Possible follow-up: a small Exploit Dev card buff, or a softer Patch Cycle.
+- **The Insider on a fresh profile** is low (13% greedy). It's only playable after a win, and its levels unlock fast.
+- **Real players do much better than the bots** (AggroSec won 6 of 8 recent runs), so playtests decide whether this is the right difficulty.

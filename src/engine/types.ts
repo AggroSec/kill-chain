@@ -59,6 +59,8 @@ export interface EnemyState {
 export interface ChainState {
   count: number;
   lastTacticIndex: number | null;
+  /** Highest Chain reached this turn (Chain Cycles only pay past it). Missing in saves from before #29: treat as 0. */
+  peak?: number;
 }
 
 export type CombatOutcome = 'ongoing' | 'won' | 'lost' | 'turnCap';

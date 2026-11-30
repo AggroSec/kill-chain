@@ -18,12 +18,12 @@ export const ACT2_ENEMIES: readonly EnemyDef[] = [
         id: 'correlate',
         name: 'Correlate Events',
         effects: [
-          { kind: 'attack', damage: 7 },
+          { kind: 'attack', damage: 8 },
           { kind: 'raiseAlert', amount: 2 },
         ],
         weight: 2,
       },
-      { id: 'alert-storm', name: 'Alert Storm', effects: [{ kind: 'attack', damage: 4, hits: 3 }], weight: 2, maxInARow: 1 },
+      { id: 'alert-storm', name: 'Alert Storm', effects: [{ kind: 'attack', damage: 5, hits: 3 }], weight: 2, maxInARow: 1 },
       {
         id: 'dashboards',
         name: 'Build Dashboards',
@@ -55,7 +55,7 @@ export const ACT2_ENEMIES: readonly EnemyDef[] = [
         weight: 2,
         maxInARow: 1,
       },
-      { id: 'trip-wire', name: 'Trip Wire', effects: [{ kind: 'attack', damage: 8 }], weight: 2 },
+      { id: 'trip-wire', name: 'Trip Wire', effects: [{ kind: 'attack', damage: 10 }], weight: 2 },
     ],
   },
   {
@@ -75,7 +75,7 @@ export const ACT2_ENEMIES: readonly EnemyDef[] = [
         weight: 2,
         maxInARow: 1,
       },
-      { id: 'account-lockout', name: 'Account Lockout', effects: [{ kind: 'attack', damage: 10 }], weight: 2 },
+      { id: 'account-lockout', name: 'Account Lockout', effects: [{ kind: 'attack', damage: 12 }], weight: 2 },
       {
         id: 'policy-refresh',
         name: 'Policy Refresh',
@@ -96,14 +96,14 @@ export const ACT2_ENEMIES: readonly EnemyDef[] = [
         id: 'session-recording',
         name: 'Session Recording',
         effects: [
-          { kind: 'attack', damage: 6 },
+          { kind: 'attack', damage: 7 },
           { kind: 'debuffPlayer', status: 'throttled', stacks: 1 },
         ],
         weight: 2,
         maxInARow: 1,
       },
       { id: 'password-vault', name: 'Password Vault', effects: [{ kind: 'block', amount: 16 }], weight: 1, maxInARow: 1 },
-      { id: 'check-out', name: 'Credential Check-out', effects: [{ kind: 'attack', damage: 13 }], weight: 2, maxInARow: 2 },
+      { id: 'check-out', name: 'Credential Check-out', effects: [{ kind: 'attack', damage: 16 }], weight: 2, maxInARow: 2 },
     ],
   },
   {
@@ -120,12 +120,12 @@ export const ACT2_ENEMIES: readonly EnemyDef[] = [
         weight: 2,
         maxInARow: 1,
       },
-      { id: 'isolate-host', name: 'Isolate Host', effects: [{ kind: 'attack', damage: 14 }], weight: 2, maxInARow: 2 },
+      { id: 'isolate-host', name: 'Isolate Host', effects: [{ kind: 'attack', damage: 17 }], weight: 2, maxInARow: 2 },
       {
         id: 'ml-detection',
         name: 'ML Detection',
         effects: [
-          { kind: 'attack', damage: 8 },
+          { kind: 'attack', damage: 10 },
           { kind: 'buffSelf', status: 'hardened', stacks: 1 },
         ],
         weight: 1,
@@ -136,10 +136,10 @@ export const ACT2_ENEMIES: readonly EnemyDef[] = [
     id: 'tier0-admin',
     name: 'Tier 0 Admin',
     tier: 'elite',
-    maxIntegrity: 110,
+    maxIntegrity: 138,
     description: 'Hardened Target. A domain admin on high alert: cleanses, Throttles you and keeps escalating.',
     moves: [
-      { id: 'privileged-session', name: 'Privileged Session', effects: [{ kind: 'attack', damage: 18 }], weight: 2, maxInARow: 1 },
+      { id: 'privileged-session', name: 'Privileged Session', effects: [{ kind: 'attack', damage: 24 }], weight: 2, maxInARow: 1 },
       {
         id: 'credential-rotation',
         name: 'Credential Rotation',
@@ -151,7 +151,7 @@ export const ACT2_ENEMIES: readonly EnemyDef[] = [
         id: 'tier0-lockdown',
         name: 'Tier 0 Lockdown',
         effects: [
-          { kind: 'attack', damage: 9 },
+          { kind: 'attack', damage: 12 },
           { kind: 'debuffPlayer', status: 'throttled', stacks: 2 },
         ],
         weight: 2,
@@ -161,7 +161,7 @@ export const ACT2_ENEMIES: readonly EnemyDef[] = [
         id: 'escalate-privileges',
         name: 'Escalate',
         effects: [
-          { kind: 'attack', damage: 6 },
+          { kind: 'attack', damage: 8 },
           { kind: 'buffSelf', status: 'hardened', stacks: 2 },
         ],
         weight: 1,

@@ -12,7 +12,7 @@
  */
 import { clampAlert } from './alert';
 import { cloneCombatState } from './clone';
-import { advanceChain, emptyChain, tacticIndex } from './chain';
+import { advanceChain, chainCyclesGained, emptyChain, tacticIndex } from './chain';
 import { discardHand, drawCards } from './deck';
 import { effectsNeedTarget, isEnemyAlive, resolveCardEffects } from './effects';
 import type { EffectContext } from './effects';
@@ -161,7 +161,10 @@ function playCard(state: CombatState, handIndex: number, targetIndex: number, co
   player.cycles -= def.cost;
 
   // 2. Update the Chain first, so a card that extends it gets the bonus too.
-  next.chain = advanceChain(next.chain, def.tactic);
+  //    Reaching Chain 2, 4, 6... refunds a Cycle (#29).
+  const chainBefore = next.chain;
+  next.chain = advanceChain(chainBefore, def.tactic);
+  player.cycles += chainCyclesGained(chainBefore, next.chain);
 
   // 3. Resolve the card's effects in order.
   const ctx: EffectContext = { state: next, rng, content, targetIndex, hitEnemies: new Set() };
