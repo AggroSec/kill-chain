@@ -1,8 +1,10 @@
-/** Start screen: pick a class and start a run, continue a saved run, see Bounties, practice a fight, or get run logs. */
+/** Start screen: pick a class and start a run, continue a saved run, see Bounties and class unlocks, practice a fight, or get run logs. */
 import type { Profile } from '../engine';
 import { PROGRESSION } from '../data/progression';
 import { TERMS } from '../data/terms';
+import { CONTENT } from '../data/content';
 import { ClassPicker } from './progress/ClassPicker';
+import { ClassUnlocks } from './progress/ClassUnlocks';
 
 interface MainMenuProps {
   classId: string;
@@ -77,6 +79,8 @@ export function MainMenu({ classId, onClassChange, profile, onBounties, onStartR
       <button type="button" className="secondary" onClick={onHowToPlay}>
         {TERMS.howToPlay}
       </button>
+
+      <ClassUnlocks classId={classId} profile={profile} progression={PROGRESSION} content={CONTENT} />
     </main>
   );
 }
