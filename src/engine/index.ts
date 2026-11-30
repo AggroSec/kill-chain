@@ -25,3 +25,4 @@ export type { RunLog, ReplayStep } from './run/runLog';
 
 // Meta progression (class XP and levels, Bounties, unlocks)
 export * from './meta/progression';
+export * from './meta/unlockTrack';
