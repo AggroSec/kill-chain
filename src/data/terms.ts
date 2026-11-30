@@ -114,6 +114,7 @@ export const TERMS = {
   finalTarget: 'Final Target',
   finalTargetDrawn: 'Your Final Target',
   boss: 'Boss',
+  bossNextWarning: 'The boss is next and your OpSec is under half. Consider Lay Low.',
   recovered: 'Recovered',
   actStartHint: 'New network, new map. Your Arsenal, Tools and Crypto carry over.',
   passive: 'Passive',

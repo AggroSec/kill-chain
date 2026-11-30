@@ -146,3 +146,12 @@ The plan and every design choice are AggroSec's (#22). Implementation choices ar
 - **The simulator plays full 3-act runs with everything unlocked by default** (`--locked` for a fresh profile), and reports how many runs reach each act and win rates per Final Target, both overall and once Act 3 is reached.
 - **Balance changes were card and enemy numbers only.** Insider OpSec, extra damage and Cycles, the passives, XP numbers and Act structure are as AggroSec set them. See BALANCE.md for the reasoning and where the sim still disagrees with the targets.
 
+
+## Balance pass after M5 (#29)
+
+- **Chain gives Cycles (AggroSec):** +1 Cycle at Chain 2, 4, 6…, on top of +2 damage and +2 Block per stack. The number is one constant, `CHAIN_CYCLE_EVERY` in `rules.ts`. AggroSec's fallback if it's too strong is Chain 3 and 5; the simulator found no infinites, so it stays at every 2nd stack.
+- **A rebuilt Chain doesn't pay twice.** Each turn tracks its highest Chain, and only new highs pay Cycles. Otherwise cheap early-step cards could break and rebuild Chain 2 over and over for free Cycles. This keeps the reward on long chains, which is the point.
+- **The combat bar shows the next Cycle** ("Chain 1 · ⚡ at 2") so the rule stays visible without opening the glossary.
+- **Swarm enemies live in their own file** (`enemiesSwarm.ts`), one per act or Final Target, so trios can grow without bloating the act files.
+- **Enemy damage went up per act rather than evenly.** Act 1 got the smallest increase, so a new player isn't crushed early, and Act 3 got the largest, since it was the easiest act. Bosses weren't touched: they were already the main run-enders.
+- **Boss warning:** at a Safehouse whose next node is the boss, with OpSec under half, a warning shows and Lay Low gets a highlighted border. It's only a hint; every option stays available.

@@ -390,3 +390,17 @@ a.link-button {
   color: var(--warn);
   font-weight: 700;
 }
+
+/* --- Boss warning at the last Safehouse (#29) --- */
+
+.boss-warning {
+  padding: 8px 10px;
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  color: var(--warn);
+  font-weight: 700;
+}
+
+button.option.recommended {
+  border: 2px solid var(--warn);
+}

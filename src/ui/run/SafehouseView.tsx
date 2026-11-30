@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { canUpgrade, layLowAmount } from '../../engine';
 import { NODE_NAMES, TERMS } from '../../data/terms';
+import { shouldWarnBeforeBoss } from './bossWarning';
 import { DeckPicker } from './DeckPicker';
 import type { PhaseProps } from './phaseProps';
 
@@ -13,6 +14,7 @@ export function SafehouseView({ run, content, act, can }: PhaseProps) {
 
   const anyUpgradable = run.deck.some((id) => canUpgrade(content.cards, id));
   const canWipeAny = can({ type: 'GO_DARK', deckIndex: 0 });
+  const warnBoss = shouldWarnBeforeBoss(run);
 
   if (picking !== null) {
     const isWeaponize = picking === 'weaponize';
@@ -36,7 +38,12 @@ export function SafehouseView({ run, content, act, can }: PhaseProps) {
   return (
     <section className="panel">
       <h2>{NODE_NAMES.safehouse}</h2>
-      <button type="button" className="option" onClick={() => act({ type: 'LAY_LOW' })}>
+      {warnBoss && (
+        <p className="boss-warning" role="alert">
+          ⚠ {TERMS.bossNextWarning}
+        </p>
+      )}
+      <button type="button" className={warnBoss ? 'option recommended' : 'option'} onClick={() => act({ type: 'LAY_LOW' })}>
         <strong>{TERMS.layLow}</strong>
         <span className="muted">
           Recover up to {layLowAmount(run, content)} {TERMS.opsec} ({run.opsec}/{run.maxOpsec} now).
