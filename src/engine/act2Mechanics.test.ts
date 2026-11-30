@@ -89,7 +89,7 @@ describe('class passive combat hooks', () => {
   it('Trusted Access: the first card of a turn after the start tactic builds Chain', () => {
     const state = stateWithHand(['strike', 'poke']);
     state.chainStartIndex = 2; // initial-access
-    state.chain = { count: 0, lastTacticIndex: 2 };
+    state.chain = { count: 0, lastTacticIndex: 2, peak: 0 };
     // strike is execution (step 4): extends from Initial Access.
     expect(play(state, 'strike').chain.count).toBe(1);
     // poke is initial-access (step 3): same step, no Chain.
@@ -98,8 +98,8 @@ describe('class passive combat hooks', () => {
 
   it('Trusted Access resets to the start tactic every turn', () => {
     const state = startCombat(makeSetup({ modifiers: { chainStartTactic: 'initial-access' } }), 1, content);
-    expect(state.chain).toEqual({ count: 0, lastTacticIndex: 2 });
-    expect(endTurn(state).chain).toEqual({ count: 0, lastTacticIndex: 2 });
+    expect(state.chain).toEqual({ count: 0, lastTacticIndex: 2, peak: 0 });
+    expect(endTurn(state).chain).toEqual({ count: 0, lastTacticIndex: 2, peak: 0 });
   });
 
   it('damageTakenPerHit adds to every enemy hit', () => {

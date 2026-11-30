@@ -6,7 +6,7 @@
  * The engine has no event log, so this compares the state before and after
  * each action and reports the differences. Used by `npm run replay`.
  */
-import { getAlertLevel, getMove, replayRun } from '../engine';
+import { chainCyclesGained, getAlertLevel, getMove, replayRun } from '../engine';
 import type { CombatState, RunAction, RunContent, RunLog, RunState } from '../engine';
 import { ALERT_LEVEL_NAMES, NODE_NAMES } from '../data/terms';
 import { describeIntent } from '../ui/describe';
@@ -82,6 +82,8 @@ function combatDiff(before: CombatState, after: CombatState, content: RunContent
   parts.push(...statusDiff(before.player.statuses, after.player.statuses, content));
   if (before.alert !== after.alert) parts.push(`Alert ${before.alert}->${alertText(after.alert)}`);
   if (before.chain.count !== after.chain.count) parts.push(`Chain ${before.chain.count}->${after.chain.count}`);
+  const chainCycles = chainCyclesGained(before.chain, after.chain);
+  if (chainCycles > 0) parts.push(`+${chainCycles} Cycle (Chain)`);
   return parts.length === 0 ? 'no visible change' : parts.join(', ');
 }
 

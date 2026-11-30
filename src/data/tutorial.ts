@@ -66,7 +66,7 @@ export const TUTORIAL_TIPS: readonly TutorialTip[] = [
   },
   {
     id: 'end-turn',
-    text: 'Each card costs Cycles (⚡, the number in its corner) and you get 3 a turn. Out of Cycles: tap End Turn.',
+    text: 'Chain 2 also gave you +1 Cycle (⚡): Chain 2, 4, 6... each give one. Cards cost Cycles (the number in their corner) and you get 3 a turn. Spend what you have left, then tap End Turn.',
     done: (v) => inTurn(v, 1),
   },
   {

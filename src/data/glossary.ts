@@ -6,7 +6,7 @@
  * Content safety (CLAUDE.md): explanations describe what things do in the
  * game, never real-world attack steps.
  */
-import { ALERT_LEVELS, CHAIN_BLOCK_PER_STACK, CHAIN_DAMAGE_PER_STACK, DEFAULT_MAX_CYCLES } from '../engine';
+import { ALERT_LEVELS, CHAIN_BLOCK_PER_STACK, CHAIN_CYCLE_EVERY, CHAIN_DAMAGE_PER_STACK, DEFAULT_MAX_CYCLES } from '../engine';
 import type { CardDef, CardEffect, StatusDef } from '../engine';
 import { CLASS_LIST } from './classes';
 import { ACT_NAMES, ALERT_LEVEL_NAMES, KEYWORD_NAMES, NODE_NAMES, RARITY_NAMES, TERMS } from './terms';
@@ -42,7 +42,7 @@ const BASE_SECTIONS: GlossarySection[] = [
       { term: TERMS.alert, text: `How much the defenders have noticed you this fight. Noisy cards and some enemies raise it; higher levels make enemies hit harder. Levels: ${alertLevelsText()}.` },
       {
         term: TERMS.chain,
-        text: `Play cards in kill chain order (higher step numbers) within a turn to build Chain. Each stack adds +${CHAIN_DAMAGE_PER_STACK} damage per hit and +${CHAIN_BLOCK_PER_STACK} Block. Same or lower step resets it; it resets each turn.`,
+        text: `Play cards in kill chain order (higher step numbers) within a turn to build Chain. Each stack adds +${CHAIN_DAMAGE_PER_STACK} damage per hit and +${CHAIN_BLOCK_PER_STACK} Block, and reaching Chain ${CHAIN_CYCLE_EVERY}, ${CHAIN_CYCLE_EVERY * 2}, ${CHAIN_CYCLE_EVERY * 3}... gives +1 Cycle each time. Same or lower step resets it, but a rebuilt Chain only pays Cycles again past your best Chain that turn. It resets each turn.`,
       },
       { term: 'Kill chain step', text: 'The number on each card (1 Reconnaissance to 14 Impact), from the MITRE ATT&CK tactics an attacker moves through.' },
     ],

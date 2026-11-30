@@ -16,6 +16,8 @@ export const TERMS = {
   block: 'Block',
   alert: 'Alert',
   chain: 'Chain',
+  /** "Chain 1 · ⚡ at 2": the next Chain that gives a Cycle. */
+  at: 'at',
   drawPile: 'Draw',
   discardPile: 'Discard',
   spentPile: 'Spent',

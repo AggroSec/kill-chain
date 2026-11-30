@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { play, endTurn, stateWithHand } from './__fixtures__/testContent';
-import { advanceChain, emptyChain, extendsChain } from './chain';
+import { advanceChain, chainCyclesGained, emptyChain, extendsChain, nextChainCycleAt } from './chain';
 
 describe('advanceChain', () => {
   it('the first card of a turn starts a chain at 0', () => {
-    expect(advanceChain(emptyChain(), 'execution')).toEqual({ count: 0, lastTacticIndex: 3 });
+    expect(advanceChain(emptyChain(), 'execution')).toEqual({ count: 0, lastTacticIndex: 3, peak: 0 });
     expect(extendsChain(emptyChain(), 'impact')).toBe(false);
   });
 
@@ -24,7 +24,7 @@ describe('advanceChain', () => {
     let chain = advanceChain(emptyChain(), 'reconnaissance');
     chain = advanceChain(chain, 'execution');
     chain = advanceChain(chain, 'execution');
-    expect(chain).toEqual({ count: 0, lastTacticIndex: 3 });
+    expect(chain).toEqual({ count: 0, lastTacticIndex: 3, peak: 1 });
   });
 
   it('an earlier tactic breaks the chain and starts a new one from there', () => {
@@ -65,6 +65,44 @@ describe('Chain in combat', () => {
     state = play(play(state, 'recon'), 'poke');
     expect(state.chain.count).toBe(1);
     state = endTurn(state);
-    expect(state.chain).toEqual({ count: 0, lastTacticIndex: null });
+    expect(state.chain).toEqual({ count: 0, lastTacticIndex: null, peak: 0 });
+  });
+});
+
+describe('Chain Cycles (#29)', () => {
+  it('pays 1 Cycle at Chain 2 and Chain 4, not at 1 or 3', () => {
+    const tactics = ['reconnaissance', 'initial-access', 'execution', 'persistence', 'privilege-escalation'] as const;
+    let chain = emptyChain();
+    const gains: number[] = [];
+    for (const tactic of tactics) {
+      const next = advanceChain(chain, tactic);
+      gains.push(chainCyclesGained(chain, next));
+      chain = next;
+    }
+    // Chain counts 0, 1, 2, 3, 4.
+    expect(gains).toEqual([0, 0, 1, 0, 1]);
+  });
+
+  it('a rebuilt Chain only pays again once it passes the turn\'s highest Chain', () => {
+    let chain = emptyChain();
+    for (const tactic of ['reconnaissance', 'initial-access', 'execution'] as const) chain = advanceChain(chain, tactic); // Chain 2
+    let gains = 0;
+    for (const tactic of ['reconnaissance', 'initial-access', 'execution'] as const) {
+      const next = advanceChain(chain, tactic); // break, then back to Chain 2
+      gains += chainCyclesGained(chain, next);
+      chain = next;
+    }
+    expect(chain.count).toBe(2);
+    expect(gains).toBe(0);
+    expect(nextChainCycleAt(chain)).toBe(4);
+  });
+
+  it('gives the Cycle in combat, so it can be spent the same turn', () => {
+    // 3 Cycles: recon (0), poke (0), finisher (0) reaches Chain 2 -> 4 Cycles.
+    let state = stateWithHand(['recon', 'poke', 'finisher'], { enemies: ['wall'] });
+    state = play(play(state, 'recon'), 'poke');
+    expect(state.player.cycles).toBe(3);
+    state = play(state, 'finisher');
+    expect(state.player.cycles).toBe(4);
   });
 });
