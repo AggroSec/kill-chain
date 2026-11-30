@@ -14,6 +14,7 @@ import { ENCOUNTER_LIST } from './encounters';
 import type { EncounterDef } from './encounters';
 import { ENEMY_LIST } from './enemies';
 import { ACT2_ENEMIES } from './enemiesAct2';
+import { SWARM_ENEMIES } from './enemiesSwarm';
 import { CLOUD_ENEMIES, OT_ENEMIES } from './enemiesAct3';
 import { EVENT_LIST } from './events';
 import { RUN_CONFIG } from './runConfig';
@@ -24,7 +25,7 @@ import { TOOL_LIST } from './tools';
 
 export const CONTENT: RunContent = {
   cards: byId(withUpgrades(CARD_LIST, TERMS.upgradedSuffix)),
-  enemies: byId([...ENEMY_LIST, ...BOSS_LIST, ...ACT2_ENEMIES, ...OT_ENEMIES, ...CLOUD_ENEMIES]),
+  enemies: byId([...ENEMY_LIST, ...BOSS_LIST, ...ACT2_ENEMIES, ...OT_ENEMIES, ...CLOUD_ENEMIES, ...SWARM_ENEMIES]),
   statuses: byId(STATUS_LIST),
   classes: byId(CLASS_LIST),
   encounters: byId(ENCOUNTER_LIST),
@@ -61,3 +62,4 @@ export function starterFight(classId: string, encounterId: string): CombatSetup 
     modifiers: combatModifiersForClass(classId, CONTENT),
   };
 }
+
