@@ -146,6 +146,12 @@ The plan and every design choice are AggroSec's (#22). Implementation choices ar
 - **The simulator plays full 3-act runs with everything unlocked by default** (`--locked` for a fresh profile), and reports how many runs reach each act and win rates per Final Target, both overall and once Act 3 is reached.
 - **Balance changes were card and enemy numbers only.** Insider OpSec, extra damage and Cycles, the passives, XP numbers and Act structure are as AggroSec set them. See BALANCE.md for the reasoning and where the sim still disagrees with the targets.
 
+## Class unlocks on the main menu (after M5)
+
+- **AggroSec asked for a main-menu section showing each class's unlocks by level, with a preview of the next level.** It sits below the menu buttons, so the menu itself stays short.
+- **One class at a time, with tabs.** The tab starts on the class picked above; tapping a tab switches. Showing all three classes at once was too long on a phone.
+- **Reached levels and the next level show full cards; the next level is faded.** Levels after that show card names only, to keep the section short.
+- **Cards from Bounties are listed under the class they belong to,** with the Bounty's goal until it's earned. Rewards are shown up front, as decided in #22.
 
 ## Balance pass after M5 (#29)
 
